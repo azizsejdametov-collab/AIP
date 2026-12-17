@@ -1,0 +1,28 @@
+/* stylesheet для проекта «Видеомонтаж» */
+body {
+  padding: 20px 40px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  color: #1b2430;
+  background: #f6f7fb;
+}
+
+a {
+  color: #0b6fd6;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hero-picture {
+  max-width: 720px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20, 30, 60, 0.18);
+}
+
+.card-desc {
+  max-width: 720px;
+  line-height: 1.5;
+}
