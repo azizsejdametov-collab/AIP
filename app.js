@@ -6,6 +6,7 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost/vm2026');
 var session = require("express-session");
+var MongoStore = require('connect-mongo');
 var bodyParser = require('body-parser');
 
 var indexRouter = require('./routes/index');
@@ -30,8 +31,17 @@ app.use(session({
   cookie: { maxAge: 60 * 1000 },
   proxy: true,
   resave: true,
-  saveUninitialized: true
+  saveUninitialized: true,
+  store: MongoStore.create({ mongoUrl: 'mongodb://localhost/vm2026' })
 }));
+
+app.use(function(req, res, next) {
+  req.session.counter = req.session.counter + 1 || 1
+  next()
+})
+
+app.use(require("./middlewares/createMenu.js"));
+app.use(require("./middlewares/createUser.js"));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
