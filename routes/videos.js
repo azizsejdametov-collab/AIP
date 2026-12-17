@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var Video = require('../models/video').Video;
+var checkAuth = require("../middlewares/checkAuth.js");
 
 /* GET videos listing. */
 router.get('/', function(req, res, next) {
@@ -8,7 +9,7 @@ router.get('/', function(req, res, next) {
 });
 
 /* Страница видеоурока */
-router.get("/:nick", async function(req, res, next) {
+router.get("/:nick", checkAuth, async function(req, res, next) {
   var videos = await Video.find({nick: req.params.nick});
   console.log(videos)
   if (!videos.length) return next(new Error("Нет такого видеоурока на сайте"))
